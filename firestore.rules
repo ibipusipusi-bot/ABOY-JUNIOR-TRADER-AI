@@ -1,0 +1,402 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+             data.darkTheme is bool &&
+             data.experienceLevel in ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] &&
+             data.notificationsEnabled is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidConversation(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.lastMessagePreview is string && data.lastMessagePreview.size() <= 400 &&
+             data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 5000 &&
+             data.saved is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMessage(data, userId) {
+      return data.userId == userId &&
+             data.role in ['user', 'model'] &&
+             data.text is string && data.text.size() <= 24000 &&
+             (!('attachmentSummary' in data) || (data.attachmentSummary is string && data.attachmentSummary.size() <= 500)) &&
+             (!('ocrText' in data) || (data.ocrText is string && data.ocrText.size() <= 12000)) &&
+             data.feedback in ['NONE', 'HELPFUL', 'NEEDS_WORK'] &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidReport(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 32 &&
+             data.reportType in ['DAILY', 'WEEKLY', 'MONTHLY', 'ASSET', 'EVENT', 'MULTI_MARKET', 'CASE_STUDY'] &&
+             data.conclusion in ['BULLISH SCENARIO', 'BEARISH SCENARIO', 'DEVELOPING SCENARIO', 'NO ESTABLISHED SETUP'] &&
+             data.executiveSummary is string && data.executiveSummary.size() <= 2000 &&
+             data.content is string && data.content.size() >= 1 && data.content.size() <= 40000 &&
+             data.dataTimestamp is string && data.dataTimestamp.size() <= 80 &&
+             data.sources is string && data.sources.size() <= 1000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWatchlistItem(data, userId) {
+      return data.userId == userId &&
+             data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 24 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidChapterProgress(data, userId) {
+      return data.userId == userId &&
+             data.volumeNumber is int && data.volumeNumber >= 1 && data.volumeNumber <= 18 &&
+             data.chapterNumber is int && data.chapterNumber >= 1 && data.chapterNumber <= 74 &&
+             data.chapterTitle is string && data.chapterTitle.size() >= 1 && data.chapterTitle.size() <= 160 &&
+             data.completed is bool &&
+             data.bookmarked is bool &&
+             data.quizScore is int && data.quizScore >= 0 && data.quizScore <= 100 &&
+             data.quizTotal is int && data.quizTotal >= 0 && data.quizTotal <= 100 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSetupRecord(data, userId) {
+      return data.userId == userId &&
+             data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 32 &&
+             data.mode in ['SETUP_GENERATOR', 'REVIEW_MODE_A', 'REVIEW_MODE_B', 'REVIEW_MODE_C'] &&
+             (!('parentSetupId' in data) || (data.parentSetupId is string && data.parentSetupId.size() <= 128)) &&
+             data.versionNumber is int && data.versionNumber >= 1 && data.versionNumber <= 500 &&
+             (!('timeframesIncluded' in data) || (data.timeframesIncluded is string && data.timeframesIncluded.size() <= 120)) &&
+             (!('missingTimeframes' in data) || (data.missingTimeframes is string && data.missingTimeframes.size() <= 120)) &&
+             data.conclusion in ['BULLISH SCENARIO', 'BEARISH SCENARIO', 'DEVELOPING SCENARIO', 'NO ESTABLISHED SETUP'] &&
+             data.gateVerdict in ['PASS', 'DOWNGRADE', 'ABSTAIN'] &&
+             data.verificationState in ['VERIFIED', 'PARTIALLY_VERIFIED', 'UNVERIFIED', 'CONFLICTED', 'STALE', 'MISSING', 'UNKNOWN'] &&
+             data.executiveSummary is string && data.executiveSummary.size() <= 2500 &&
+             data.reportContent is string && data.reportContent.size() >= 1 && data.reportContent.size() <= 40000 &&
+             (!('originalImmutableSnapshot' in data) || (data.originalImmutableSnapshot is string && data.originalImmutableSnapshot.size() <= 16000)) &&
+             (!('exAnteVsExPostNote' in data) || (data.exAnteVsExPostNote is string && data.exAnteVsExPostNote.size() <= 4000)) &&
+             (!('screenshotHashes' in data) || (data.screenshotHashes is string && data.screenshotHashes.size() <= 2000)) &&
+             data.contentHash is string && data.contentHash.size() >= 8 && data.contentHash.size() <= 128 &&
+             (!('infographicPath' in data) || (data.infographicPath is string && data.infographicPath.size() <= 500)) &&
+             data.rubricVersion is string && data.rubricVersion.size() >= 1 && data.rubricVersion.size() <= 64 &&
+             data.dataTimestamp is string && data.dataTimestamp.size() <= 80 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidKnowledgeDocMeta(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 180 &&
+             data.fileType in ['PDF', 'TXT', 'MD', 'IMAGE'] &&
+             data.sha256 is string && data.sha256.size() >= 8 && data.sha256.size() <= 128 &&
+             data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 5000 &&
+             (!('tags' in data) || (data.tags is string && data.tags.size() <= 400)) &&
+             (!('textExcerpt' in data) || (data.textExcerpt is string && data.textExcerpt.size() <= 4000)) &&
+             data.allowAiAssistant is bool &&
+             data.allowSetupGenerator is bool &&
+             data.allowSetupReview is bool &&
+             data.allowTradingAcademy is bool &&
+             data.allowResearchIntelligence is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidExperiment(data, userId) {
+      return data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 40 &&
+             data.hypothesis is string && data.hypothesis.size() >= 1 && data.hypothesis.size() <= 4000 &&
+             (!('assumptions' in data) || (data.assumptions is string && data.assumptions.size() <= 3000)) &&
+             (!('samplePeriod' in data) || (data.samplePeriod is string && data.samplePeriod.size() <= 200)) &&
+             (!('walkForwardNote' in data) || (data.walkForwardNote is string && data.walkForwardNote.size() <= 2000)) &&
+             data.status in ['HYPOTHESIS', 'TESTING', 'VALIDATED_REF', 'INCONCLUSIVE', 'REJECTED'] &&
+             (!('metricSummary' in data) || (data.metricSummary is string && data.metricSummary.size() <= 2000)) &&
+             (!('riskLimits' in data) || (data.riskLimits is string && data.riskLimits.size() <= 2000)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidJournalEntry(data, userId) {
+      return data.userId == userId &&
+             data.symbol is string && data.symbol.size() >= 1 && data.symbol.size() <= 40 &&
+             data.entryType in ['IDEA', 'REPLAY', 'POST_MORTEM', 'RESEARCH_NOTE'] &&
+             data.thesis is string && data.thesis.size() >= 1 && data.thesis.size() <= 6000 &&
+             (!('exAnteCutoffUtc' in data) || (data.exAnteCutoffUtc is string && data.exAnteCutoffUtc.size() <= 80)) &&
+             (!('exPostAnnotation' in data) || (data.exPostAnnotation is string && data.exPostAnnotation.size() <= 4000)) &&
+             data.emotionTag in ['NEUTRAL', 'CONFIDENT', 'HESITANT', 'FOMO_RISK', 'FATIGUED', 'DISCIPLINED'] &&
+             data.ruleFollowed is bool &&
+             (!('lessonLearned' in data) || (data.lessonLearned is string && data.lessonLearned.size() <= 2000)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidNotification(data, userId) {
+      return data.userId == userId &&
+             data.category in ['MARKET', 'ECONOMIC', 'RESEARCH', 'LIBRARY', 'ACADEMY', 'SECURITY'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.preview is string && data.preview.size() <= 500 &&
+             data.deepLinkRoute is string && data.deepLinkRoute.size() >= 1 && data.deepLinkRoute.size() <= 80 &&
+             (!('dedupeKey' in data) || (data.dedupeKey is string && data.dedupeKey.size() <= 160)) &&
+             data.read is bool &&
+             (!('expiresAtUtc' in data) || (data.expiresAtUtc is string && data.expiresAtUtc.size() <= 80)) &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'darkTheme', 'experienceLevel', 'notificationsEnabled', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'darkTheme', 'experienceLevel', 'notificationsEnabled', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'darkTheme', 'experienceLevel', 'notificationsEnabled', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /conversations/{conversationId} {
+        allow get: if isOwner(userId) && isValidId(conversationId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(conversationId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'lastMessagePreview', 'messageCount', 'saved', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'lastMessagePreview', 'messageCount', 'saved', 'createdAt', 'updatedAt']) &&
+                         isValidConversation(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(conversationId) &&
+                         isValidConversation(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'lastMessagePreview', 'messageCount', 'saved', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(conversationId);
+
+        match /messages/{messageId} {
+          allow get: if isOwner(userId) && isValidId(messageId);
+          allow list: if isOwner(userId);
+
+          allow create: if isOwner(userId) &&
+                           isValidId(messageId) &&
+                           incoming().keys().hasAll(['userId', 'role', 'text', 'feedback', 'createdAt']) &&
+                           incoming().keys().hasOnly(['userId', 'role', 'text', 'attachmentSummary', 'ocrText', 'feedback', 'createdAt']) &&
+                           isValidMessage(incoming(), userId);
+
+          allow update: if isOwner(userId) &&
+                           isValidId(messageId) &&
+                           isValidMessage(incoming(), userId) &&
+                           incoming().userId == existing().userId &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['feedback']);
+
+          allow delete: if isOwner(userId) && isValidId(messageId);
+        }
+      }
+
+      match /reports/{reportId} {
+        allow get: if isOwner(userId) && isValidId(reportId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(reportId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'symbol', 'reportType', 'conclusion', 'executiveSummary', 'content', 'dataTimestamp', 'sources', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'symbol', 'reportType', 'conclusion', 'executiveSummary', 'content', 'dataTimestamp', 'sources', 'createdAt', 'updatedAt']) &&
+                         isValidReport(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(reportId) &&
+                         isValidReport(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'executiveSummary', 'content', 'conclusion', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(reportId);
+      }
+
+      match /watchlist/{symbolKey} {
+        allow get: if isOwner(userId) && isValidId(symbolKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(symbolKey) &&
+                         incoming().keys().hasAll(['userId', 'symbol', 'name', 'category', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'symbol', 'name', 'category', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidWatchlistItem(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(symbolKey) &&
+                         isValidWatchlistItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(symbolKey);
+      }
+
+      match /academy_progress/{chapterKey} {
+        allow get: if isOwner(userId) && isValidId(chapterKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(chapterKey) &&
+                         incoming().keys().hasAll(['userId', 'volumeNumber', 'chapterNumber', 'chapterTitle', 'completed', 'bookmarked', 'quizScore', 'quizTotal', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'volumeNumber', 'chapterNumber', 'chapterTitle', 'completed', 'bookmarked', 'quizScore', 'quizTotal', 'updatedAt']) &&
+                         isValidChapterProgress(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(chapterKey) &&
+                         isValidChapterProgress(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'bookmarked', 'quizScore', 'quizTotal', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(chapterKey);
+      }
+
+      // Immutable original snapshot & versioned Setup Generator / Review records
+      match /setup_records/{setupId} {
+        allow get: if isOwner(userId) && isValidId(setupId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(setupId) &&
+                         incoming().keys().hasAll(['userId', 'symbol', 'mode', 'versionNumber', 'conclusion', 'gateVerdict', 'verificationState', 'executiveSummary', 'reportContent', 'contentHash', 'rubricVersion', 'dataTimestamp', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'symbol', 'mode', 'parentSetupId', 'versionNumber', 'timeframesIncluded', 'missingTimeframes', 'conclusion', 'gateVerdict', 'verificationState', 'executiveSummary', 'reportContent', 'originalImmutableSnapshot', 'exAnteVsExPostNote', 'screenshotHashes', 'contentHash', 'infographicPath', 'rubricVersion', 'dataTimestamp', 'createdAt', 'updatedAt']) &&
+                         isValidSetupRecord(incoming(), userId);
+
+        allow update: if false; // Versioned records are immutable — create a new version for revisions!
+        allow delete: if isOwner(userId) && isValidId(setupId);
+      }
+
+      // Knowledge Library metadata with per-document ACL toggles
+      match /knowledge_docs/{docId} {
+        allow get: if isOwner(userId) && isValidId(docId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(docId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'fileType', 'sha256', 'pageCount', 'allowAiAssistant', 'allowSetupGenerator', 'allowSetupReview', 'allowTradingAcademy', 'allowResearchIntelligence', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'fileType', 'sha256', 'pageCount', 'tags', 'textExcerpt', 'allowAiAssistant', 'allowSetupGenerator', 'allowSetupReview', 'allowTradingAcademy', 'allowResearchIntelligence', 'createdAt', 'updatedAt']) &&
+                         isValidKnowledgeDocMeta(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(docId) &&
+                         isValidKnowledgeDocMeta(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().sha256 == existing().sha256 &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'tags', 'allowAiAssistant', 'allowSetupGenerator', 'allowSetupReview', 'allowTradingAcademy', 'allowResearchIntelligence', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      // Research Experiments & Strategy Specification Cards
+      match /experiments/{experimentId} {
+        allow get: if isOwner(userId) && isValidId(experimentId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(experimentId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'symbol', 'hypothesis', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'symbol', 'hypothesis', 'assumptions', 'samplePeriod', 'walkForwardNote', 'status', 'metricSummary', 'riskLimits', 'createdAt', 'updatedAt']) &&
+                         isValidExperiment(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(experimentId) &&
+                         isValidExperiment(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'hypothesis', 'assumptions', 'samplePeriod', 'walkForwardNote', 'status', 'metricSummary', 'riskLimits', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(experimentId);
+      }
+
+      // Trading Journal & Historical Replay (ex-ante thesis immutable after creation)
+      match /journal_entries/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(entryId) &&
+                         incoming().keys().hasAll(['userId', 'symbol', 'entryType', 'thesis', 'emotionTag', 'ruleFollowed', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'symbol', 'entryType', 'thesis', 'exAnteCutoffUtc', 'exPostAnnotation', 'emotionTag', 'ruleFollowed', 'lessonLearned', 'createdAt', 'updatedAt']) &&
+                         isValidJournalEntry(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(entryId) &&
+                         isValidJournalEntry(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().thesis == existing().thesis &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['exPostAnnotation', 'lessonLearned', 'ruleFollowed', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+
+      // In-app Notification & Alert Centre history
+      match /notifications/{notificationId} {
+        allow get: if isOwner(userId) && isValidId(notificationId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(notificationId) &&
+                         incoming().keys().hasAll(['userId', 'category', 'title', 'preview', 'deepLinkRoute', 'read', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'category', 'title', 'preview', 'deepLinkRoute', 'dedupeKey', 'read', 'expiresAtUtc', 'createdAt']) &&
+                         isValidNotification(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(notificationId) &&
+                         isValidNotification(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+
+        allow delete: if isOwner(userId) && isValidId(notificationId);
+      }
+    }
+  }
+}

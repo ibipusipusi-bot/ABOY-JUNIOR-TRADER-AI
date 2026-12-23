@@ -1,0 +1,70 @@
+================================================================================
+ABOY JUNIOR TRADER AI — INSTALLATION & RELEASE SIGNING GUIDE
+================================================================================
+
+OPTION A: INSTALL THE VERIFIED DEBUG APK NOW (TESTING / PERSONAL USE)
+--------------------------------------------------------------------------------
+File: ABOY_JUNIOR_TRADER_AI_Debug.apk
+Package: com.aistudio.aboytraderai.kzxmpq
+Minimum Android: Android 7.0 (API 24) or higher
+File Size: ~72.6 MB (76,128,645 bytes)
+
+Steps on Android phone:
+1. Download or transfer ABOY_JUNIOR_TRADER_AI_Debug.apk to your Android device.
+2. Tap the APK file in your Files app.
+3. If prompted, allow "Install unknown apps" for your Files app or browser.
+4. Tap "Install" and wait for installation to finish.
+5. Open "Aboy Junior Trader AI" from your launcher.
+6. Sign in with your Google account (requires internet connection; Google
+   Sign-In is enabled for the debug signing SHA-1 fingerprint).
+
+Note on permissions:
+- Camera permission is requested only when you capture a chart/document photo.
+- Notification permission (Android 13+) is requested only when you enable alerts.
+- Gallery and PDF/TXT selection use Android's zero-permission system pickers.
+
+Installing via ADB (from a computer with USB debugging enabled):
+  adb install -r ABOY_JUNIOR_TRADER_AI_Debug.apk
+
+OPTION B: GENERATE THE SIGNED RELEASE APK FOR DISTRIBUTION
+--------------------------------------------------------------------------------
+The release APK (ABOY_JUNIOR_TRADER_AI_Final_Release.apk) could not be signed
+in this environment because no release upload keystore (my-upload-key.jks) or
+signing password environment variables were provided.
+
+You can generate it in either of two ways:
+
+1. Using AI Studio Export Menu (recommended if you don't build locally):
+   Export / generate APK or AAB from the AI Studio Settings menu so the platform
+   signs with your configured release credentials.
+
+2. Building locally with your own upload keystore:
+   a) Generate a real upload key (store securely; never commit to GitHub):
+        keytool -genkey -v -keystore my-upload-key.jks -alias upload \
+          -keyalg RSA -keysize 2048 -validity 10000
+   b) Get its SHA-1 and SHA-256 fingerprints:
+        keytool -list -v -keystore my-upload-key.jks -alias upload
+   c) Add BOTH fingerprints to Firebase Console for project
+      "gen-lang-client-0181316227" -> Android app
+      "com.aistudio.aboytraderai.kzxmpq", and download an updated
+      google-services.json if prompted.
+   d) Set environment variables and run Gradle:
+        export KEYSTORE_PATH="$(pwd)/my-upload-key.jks"
+        export STORE_PASSWORD="<your-store-password>"
+        export KEY_PASSWORD="<your-key-password>"
+        ./gradlew :app:assembleRelease
+   e) Verify the generated release APK:
+        apksigner verify --verbose --print-certs \
+          app/build/outputs/apk/release/app-release.apk
+   f) Rename/copy to:
+        ABOY_JUNIOR_TRADER_AI/deliverables/APK/ABOY_JUNIOR_TRADER_AI_Final_Release.apk
+
+IMPORTANT NOTES
+--------------------------------------------------------------------------------
+- Do NOT install the release APK over the debug APK without uninstalling the
+  debug build first (different signing certificates cannot overwrite each other).
+- Live intraday feeds for non-public instruments, live economic calendar APIs,
+  licensed news wires, and remote FCM push notifications require external
+  provider / Firebase Console configuration.
+- Educational and analytical research only — not personalized financial advice.
+================================================================================

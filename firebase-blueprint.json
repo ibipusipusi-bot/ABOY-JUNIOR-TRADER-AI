@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user preferences and profile metadata stored under /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching path wildcard" },
+        "displayName": { "type": "string", "description": "Display name (1..80 chars)" },
+        "email": { "type": "string", "description": "Authenticated email address (optional PII)" },
+        "darkTheme": { "type": "boolean", "description": "Preferred dark theme toggle" },
+        "experienceLevel": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "notificationsEnabled": { "type": "boolean", "description": "User preference for event alerts" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "darkTheme", "experienceLevel", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "AiConversation": {
+      "title": "AiConversation",
+      "description": "Multi-turn AI financial assistant conversation metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "saved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "lastMessagePreview", "messageCount", "saved", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Individual message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "attachmentSummary": { "type": "string" },
+        "ocrText": { "type": "string" },
+        "feedback": { "type": "string", "enum": ["NONE", "HELPFUL", "NEEDS_WORK"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "feedback", "createdAt"]
+    },
+    "ResearchReport": {
+      "title": "ResearchReport",
+      "description": "Generated structured market research report saved by user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "symbol": { "type": "string" },
+        "reportType": { "type": "string", "enum": ["DAILY", "WEEKLY", "MONTHLY", "ASSET", "EVENT", "MULTI_MARKET", "CASE_STUDY"] },
+        "conclusion": { "type": "string", "enum": ["BULLISH SCENARIO", "BEARISH SCENARIO", "DEVELOPING SCENARIO", "NO ESTABLISHED SETUP"] },
+        "executiveSummary": { "type": "string" },
+        "content": { "type": "string" },
+        "dataTimestamp": { "type": "string" },
+        "sources": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "symbol", "reportType", "conclusion", "executiveSummary", "content", "dataTimestamp", "sources", "createdAt", "updatedAt"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "User favorite/watchlisted market instrument.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "name", "category", "createdAt", "updatedAt"]
+    },
+    "ChapterProgress": {
+      "title": "ChapterProgress",
+      "description": "User learning progress, quiz score, and bookmark for an Academy chapter.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "volumeNumber": { "type": "integer" },
+        "chapterNumber": { "type": "integer" },
+        "chapterTitle": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "bookmarked": { "type": "boolean" },
+        "quizScore": { "type": "integer" },
+        "quizTotal": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "volumeNumber", "chapterNumber", "chapterTitle", "completed", "bookmarked", "quizScore", "quizTotal", "updatedAt"]
+    },
+    "SetupRecord": {
+      "title": "SetupRecord",
+      "description": "Versioned Setup Generator or Setup Review record with immutable original snapshot and verification metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SETUP_GENERATOR", "REVIEW_MODE_A", "REVIEW_MODE_B", "REVIEW_MODE_C"] },
+        "parentSetupId": { "type": "string" },
+        "versionNumber": { "type": "integer" },
+        "timeframesIncluded": { "type": "string" },
+        "missingTimeframes": { "type": "string" },
+        "conclusion": { "type": "string", "enum": ["BULLISH SCENARIO", "BEARISH SCENARIO", "DEVELOPING SCENARIO", "NO ESTABLISHED SETUP"] },
+        "gateVerdict": { "type": "string", "enum": ["PASS", "DOWNGRADE", "ABSTAIN"] },
+        "verificationState": { "type": "string", "enum": ["VERIFIED", "PARTIALLY_VERIFIED", "UNVERIFIED", "CONFLICTED", "STALE", "MISSING", "UNKNOWN"] },
+        "executiveSummary": { "type": "string" },
+        "reportContent": { "type": "string" },
+        "originalImmutableSnapshot": { "type": "string" },
+        "exAnteVsExPostNote": { "type": "string" },
+        "screenshotHashes": { "type": "string" },
+        "contentHash": { "type": "string" },
+        "infographicPath": { "type": "string" },
+        "rubricVersion": { "type": "string" },
+        "dataTimestamp": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "mode", "versionNumber", "conclusion", "gateVerdict", "verificationState", "executiveSummary", "reportContent", "contentHash", "rubricVersion", "dataTimestamp", "createdAt", "updatedAt"]
+    },
+    "KnowledgeDocMeta": {
+      "title": "KnowledgeDocMeta",
+      "description": "Metadata and per-feature ACL permissions for user-uploaded Knowledge Library documents.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "fileType": { "type": "string", "enum": ["PDF", "TXT", "MD", "IMAGE"] },
+        "sha256": { "type": "string" },
+        "pageCount": { "type": "integer" },
+        "tags": { "type": "string" },
+        "textExcerpt": { "type": "string" },
+        "allowAiAssistant": { "type": "boolean" },
+        "allowSetupGenerator": { "type": "boolean" },
+        "allowSetupReview": { "type": "boolean" },
+        "allowTradingAcademy": { "type": "boolean" },
+        "allowResearchIntelligence": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "fileType", "sha256", "pageCount", "allowAiAssistant", "allowSetupGenerator", "allowSetupReview", "allowTradingAcademy", "allowResearchIntelligence", "createdAt", "updatedAt"]
+    },
+    "ResearchExperiment": {
+      "title": "ResearchExperiment",
+      "description": "Structured research hypothesis and strategy specification card.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "symbol": { "type": "string" },
+        "hypothesis": { "type": "string" },
+        "assumptions": { "type": "string" },
+        "samplePeriod": { "type": "string" },
+        "walkForwardNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["HYPOTHESIS", "TESTING", "VALIDATED_REF", "INCONCLUSIVE", "REJECTED"] },
+        "metricSummary": { "type": "string" },
+        "riskLimits": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "symbol", "hypothesis", "status", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Trading journal and historical replay record separating ex-ante thesis from ex-post annotations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["IDEA", "REPLAY", "POST_MORTEM", "RESEARCH_NOTE"] },
+        "thesis": { "type": "string" },
+        "exAnteCutoffUtc": { "type": "string" },
+        "exPostAnnotation": { "type": "string" },
+        "emotionTag": { "type": "string", "enum": ["NEUTRAL", "CONFIDENT", "HESITANT", "FOMO_RISK", "FATIGUED", "DISCIPLINED"] },
+        "ruleFollowed": { "type": "boolean" },
+        "lessonLearned": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "entryType", "thesis", "emotionTag", "ruleFollowed", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app alert item with category, dedupe key, deep-link route, and read state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["MARKET", "ECONOMIC", "RESEARCH", "LIBRARY", "ACADEMY", "SECURITY"] },
+        "title": { "type": "string" },
+        "preview": { "type": "string" },
+        "deepLinkRoute": { "type": "string" },
+        "dedupeKey": { "type": "string" },
+        "read": { "type": "boolean" },
+        "expiresAtUtc": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "preview", "deepLinkRoute", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Owner-isolated user profile" },
+    "/users/{userId}/conversations/{conversationId}": { "schema": { "$ref": "#/entities/AiConversation" }, "description": "Owner-isolated AI chat conversations" },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/AiMessage" }, "description": "Owner-isolated conversation messages" },
+    "/users/{userId}/reports/{reportId}": { "schema": { "$ref": "#/entities/ResearchReport" }, "description": "Owner-isolated research reports" },
+    "/users/{userId}/watchlist/{symbolKey}": { "schema": { "$ref": "#/entities/WatchlistItem" }, "description": "Owner-isolated watchlist" },
+    "/users/{userId}/academy_progress/{chapterKey}": { "schema": { "$ref": "#/entities/ChapterProgress" }, "description": "Owner-isolated Academy progress" },
+    "/users/{userId}/setup_records/{setupId}": { "schema": { "$ref": "#/entities/SetupRecord" }, "description": "Owner-isolated versioned setup generator & review records" },
+    "/users/{userId}/knowledge_docs/{docId}": { "schema": { "$ref": "#/entities/KnowledgeDocMeta" }, "description": "Owner-isolated Knowledge Library metadata and per-feature ACL flags" },
+    "/users/{userId}/experiments/{experimentId}": { "schema": { "$ref": "#/entities/ResearchExperiment" }, "description": "Owner-isolated research experiments & strategy specification cards" },
+    "/users/{userId}/journal_entries/{entryId}": { "schema": { "$ref": "#/entities/JournalEntry" }, "description": "Owner-isolated trading journal & replay records" },
+    "/users/{userId}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/AppNotification" }, "description": "Owner-isolated notification & alert history" }
+  }
+}

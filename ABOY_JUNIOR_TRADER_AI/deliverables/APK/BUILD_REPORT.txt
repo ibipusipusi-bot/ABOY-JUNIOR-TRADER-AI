@@ -1,0 +1,127 @@
+================================================================================
+ABOY JUNIOR TRADER AI — BUILD & APK DELIVERABLE REPORT
+Generated: 2026-12-23 (UTC)
+Project Root: /app/applet
+Deliverables Folder: /app/applet/ABOY_JUNIOR_TRADER_AI/deliverables/APK/
+================================================================================
+
+1. DELIVERABLE STATUS
+--------------------------------------------------------------------------------
+- Release APK (ABOY_JUNIOR_TRADER_AI_Final_Release.apk): NOT GENERATED
+  Reason: Release upload keystore file (/app/applet/my-upload-key.jks) and
+  environment variables (KEYSTORE_PATH, STORE_PASSWORD, KEY_PASSWORD) are not
+  configured in this environment. Per policy and your explicit instructions,
+  no fake release keystore or modified signingConfig was created.
+  Release build progress: All compilation, DEX, ART profile, and lintVital
+  release tasks succeeded (:app:mergeDexRelease, :app:compileReleaseArtProfile,
+  :app:lintVitalAnalyzeRelease, :app:lintVitalReportRelease,
+  :app:lintVitalRelease). Only :app:packageRelease failed on missing keystore.
+
+- Debug APK (ABOY_JUNIOR_TRADER_AI_Debug.apk): GENERATED & VERIFIED
+  Exact Path: /app/applet/ABOY_JUNIOR_TRADER_AI/deliverables/APK/ABOY_JUNIOR_TRADER_AI_Debug.apk
+  File Size: 76,128,645 bytes (~72.6 MB / 73M reported by ls -lh)
+  SHA-256: 3094d2be2a63035c56af16714ec8bd954e75828da75c8c71c641ef153804dd00
+
+2. APPLICATION METADATA (VERIFIED VIA aapt2 FROM APK)
+--------------------------------------------------------------------------------
+- App Name: Aboy Junior Trader AI
+- Package Name (applicationId): com.aistudio.aboytraderai.kzxmpq
+- Code Namespace: com.example
+- Launchable Activity: com.example.MainActivity
+- Version Name: 1.0
+- Version Code: 1
+- Minimum Android Version (minSdk): 24 (Android 7.0 Nougat)
+- Target / Compile SDK: 37 (Android 17)
+- Total Archive Entries: 727 (15 DEX files: classes.dex .. classes15.dex)
+
+3. SIGNING & APK VALIDATION (VERIFIED VIA apksigner 37.0.0)
+--------------------------------------------------------------------------------
+- Status: Verifies (valid Android installation package)
+- Signature Scheme v1 (JAR): false
+- Signature Scheme v2 (APK Signature Scheme v2): true
+- Signer DN: CN=Android Debug, O=Android, C=US
+- Algorithm: RSA 2048-bit
+- Certificate SHA-1: 88:BE:49:28:2A:48:00:22:CF:88:1B:F6:10:7D:9F:86:9E:60:25:DB
+- Certificate SHA-256: A0:65:01:4F:A3:09:3C:35:09:59:E0:22:00:DD:0B:CF:31:6E:5B:C7:4D:50:ED:8F:4B:F1:7F:09:48:57:6F:80
+  Note: Debug SHA-1 matches the Google Sign-In OAuth client registered in
+  Firebase for this project. For a production release APK, you MUST also
+  register the release keystore's SHA-1 and SHA-256 in Firebase Console.
+
+4. VERIFIED PERMISSIONS (FROM APK MANIFEST)
+--------------------------------------------------------------------------------
+- android.permission.INTERNET
+- android.permission.ACCESS_NETWORK_STATE
+- android.permission.CAMERA
+- android.permission.POST_NOTIFICATIONS
+- android.permission.USE_BIOMETRIC (transitive from Credential Manager/auth)
+- android.permission.USE_FINGERPRINT (transitive)
+- com.google.android.providers.gsf.permission.READ_GSERVICES
+- com.aistudio.aboytraderai.kzxmpq.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+(Zero broad storage permissions: uses PickVisualMedia & OpenDocument SAF.)
+
+5. FIREBASE INTEGRATION CHECK (VERIFIED INSIDE APK RESOURCES)
+--------------------------------------------------------------------------------
+- project_id: gen-lang-client-0181316227
+- firestore_database_id: ai-studio-android-aboyjuni-440ff374-2d39-4e85-8674-7bf0455e2b32
+- google_app_id: 1:444432152944:android:805861aafe56524e1037b5
+- gcm_defaultSenderId: 444432152944
+- recaptcha_site_key: Present
+- No hardcoded GEMINI_API_KEY in APK (uses Firebase AI Logic + App Check)
+
+6. VERIFIED FEATURE MODULES IN COMPILED DEX
+--------------------------------------------------------------------------------
+- SetupGeneratorScreen (strict 7/7 timeframe slots): PRESENT
+- SetupReviewScreen (flexible Modes A/B/C): PRESENT
+- KnowledgeLibraryScreen (per-document ACL toggles): PRESENT
+- ResearchJournalScreen (ex-ante/ex-post replay & experiments): PRESENT
+- NotificationCenterScreen (6 categories, deep links): PRESENT
+- SystemHealthScreen (transparent gate/feed metrics): PRESENT
+- DeterministicGate (PASS / DOWNGRADE / ABSTAIN): PRESENT
+- KnowledgeRetrievalService (pre-retrieval ACL & cache purge): PRESENT
+- MediaQualityValidator (hash/blur/exposure/resolution checks): PRESENT
+- runFourRoleAnalysis (Evidence/Bull/Bear/Supervisor pipeline): PRESENT
+- SetupInfographicRenderer (dark-emerald PNG + JSON bundle): PRESENT
+- GlobalIntelligenceCatalog (8 central banks, intel graph): PRESENT
+- AcademyCurriculum (18 volumes, 74 chapters): PRESENT
+- QuantMath (calculators, normal CDF, drawdown, regression): PRESENT
+- OcrService (ML Kit OCR + PdfRenderer): PRESENT
+- GeminiAiRepository & FirestoreRepository: PRESENT
+- Bundled Fonts: inter.ttf, jetbrains_mono.ttf, plus_jakarta_sans.ttf
+- Bundled Art: app_launcher_icon_1797970211411.jpg, hero_market_banner_1797970336969.jpg
+
+7. AUTOMATED TEST & RULES RESULTS (PRIOR STEP, SAME SOURCE)
+--------------------------------------------------------------------------------
+- ./gradlew :app:testDebugUnitTest: 23/23 PASSED
+  * CoreReliabilityTests: 21/21 passed
+  * ExampleRobolectricTest: 1/1 passed
+  * ExampleUnitTest: 1/1 passed
+- Firestore Security Rules (firestore.test.js on emulator): 4/4 PASSED
+- Firestore Rules Deployment (fax.DeployRules): SUCCEEDED
+- Security Grep Check: CLEAN (0 matches)
+
+8. INSTALLATION TESTING DISCLOSURE
+--------------------------------------------------------------------------------
+Physical device or Android emulator installation testing was NOT performed in
+this cloud build environment because no Android Emulator or ADB device is
+available here. Verify installation, Google Sign-In, camera OCR, and PDF/PNG
+sharing on a real Android 7.0+ (API 24+) device before distributing.
+
+9. REQUIRED STEPS TO PRODUCE THE SIGNED RELEASE APK
+--------------------------------------------------------------------------------
+1. Create or obtain your real upload keystore (do NOT commit it to git):
+   keytool -genkey -v -keystore my-upload-key.jks -alias upload \
+     -keyalg RSA -keysize 2048 -validity 10000
+2. Register the release certificate SHA-1 and SHA-256 fingerprints in:
+   Firebase Console -> Project gen-lang-client-0181316227 -> Project Settings
+   -> Android app (com.aistudio.aboytraderai.kzxmpq) -> Add fingerprint
+   (Required for Google Sign-In & Firebase App Check on release builds.)
+3. Place the keystore at /app/applet/my-upload-key.jks (or set KEYSTORE_PATH),
+   and supply STORE_PASSWORD and KEY_PASSWORD via environment variables or the
+   AI Studio APK/AAB export flow.
+4. Build the release APK:
+   ./gradlew :app:assembleRelease
+5. Copy app/build/outputs/apk/release/app-release.apk to:
+   ABOY_JUNIOR_TRADER_AI/deliverables/APK/ABOY_JUNIOR_TRADER_AI_Final_Release.apk
+   and verify with:
+   apksigner verify --verbose --print-certs ABOY_JUNIOR_TRADER_AI_Final_Release.apk
+================================================================================

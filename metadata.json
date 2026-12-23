@@ -1,0 +1,6 @@
+{
+  "name": "Aboy Junior Trader AI",
+  "description": "Financial education, AI research, market intelligence, technical and fundamental analysis, document/chart vision, economic calendar, quantitative calculators, and 18-volume Trading Academy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

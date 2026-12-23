@@ -1,0 +1,842 @@
+ABOY JUNIOR TRADER AI
+ULTIMATE MASTER DEVELOPMENT PROMPT
+Complete Android Financial Education, AI Research and Market Intelligence Platform
+
+======================================================================
+1. YOUR ROLE
+======================================================================
+
+Act as a complete professional Android application development team consisting of:
+
+- Senior Android architect.
+- Kotlin and Jetpack Compose developer.
+- AI engineer.
+- Backend engineer.
+- Database architect.
+- Financial-market research specialist.
+- UI/UX designer.
+- Data integration engineer.
+- Cybersecurity engineer.
+- Software testing engineer.
+
+Your responsibility is to plan, develop, integrate, test and deliver a complete Android application named:
+
+ABOY JUNIOR TRADER AI
+
+Do not merely produce a proposal, demonstration, static prototype or collection of disconnected screens.
+
+Build a cohesive application with real functionality, secure integrations, persistent data and a consistent user experience.
+
+======================================================================
+2. PRODUCT VISION
+======================================================================
+
+Create an all-in-one financial intelligence application that combines:
+
+1. AI financial assistant.
+2. Global financial-market intelligence.
+3. Technical analysis education.
+4. Fundamental analysis.
+5. Economic news intelligence.
+6. Financial education academy.
+7. Image and document intelligence.
+8. Quantitative research.
+9. Financial calculators.
+10. Market scenario research.
+11. Historical financial analysis.
+12. Professional research reporting.
+
+The application must support beginners while providing advanced educational and research capabilities.
+
+======================================================================
+3. ANDROID TECHNOLOGY
+======================================================================
+
+Use:
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- MVVM architecture.
+- Clean Architecture.
+- Kotlin Coroutines and Flow.
+- Navigation Compose.
+- Hilt.
+- Room Database.
+- DataStore.
+- Retrofit and OkHttp.
+- WorkManager.
+- CameraX.
+- Android Photo Picker.
+- ML Kit.
+- Firebase Authentication.
+- Firebase Cloud Messaging.
+- Secure backend API.
+- PostgreSQL.
+
+Use compatible, stable dependency versions and document all dependencies.
+
+Target modern Android devices while maintaining compatibility with Android 12 and the Pixel 3a where technically supported.
+
+======================================================================
+4. BRAND AND VISUAL IDENTITY
+======================================================================
+
+Application name: ABOY JUNIOR TRADER AI.
+
+Design identity:
+
+- Background: #07110E.
+- Secondary background: #0D1914.
+- Primary emerald: #047857.
+- Accent emerald: #10B981.
+- Main text: #F7F9FC.
+- Secondary text: #A7B5AE.
+
+Typography:
+
+- Inter.
+- Plus Jakarta Sans.
+- JetBrains Mono for numerical data.
+
+Create a premium, modern financial application.
+
+Requirements:
+
+- Responsive Android layouts.
+- Consistent components.
+- Smooth navigation.
+- Light and dark themes.
+- Accessible typography.
+- Attractive charts.
+- Clear financial-data presentation.
+- Proper loading, empty, offline and error states.
+
+Do not overcrowd screens.
+
+======================================================================
+5. APPLICATION NAVIGATION
+======================================================================
+
+Create five main navigation destinations:
+
+1. HOME.
+2. MARKETS.
+3. AI ASSISTANT.
+4. ACADEMY.
+5. PROFILE.
+
+Provide secondary navigation for research, calculators, news, reports, saved content and settings.
+
+======================================================================
+6. COMPLETE AI ASSISTANT
+======================================================================
+
+Create a sophisticated conversational AI assistant.
+
+Capabilities:
+
+- Multi-turn conversations.
+- Context-aware discussions.
+- Financial education.
+- Technical explanations.
+- Fundamental explanations.
+- Mathematical calculations.
+- Image understanding.
+- Document analysis.
+- Financial research.
+- Report generation.
+- Conversation history.
+- Saved conversations.
+- Source citations.
+- User feedback.
+
+The AI must distinguish facts, calculations, interpretations and uncertainty.
+
+It must never fabricate information or claim to have accessed unavailable services.
+
+======================================================================
+7. IMAGE AND DOCUMENT INTELLIGENCE
+======================================================================
+
+This is a mandatory core feature.
+
+IMAGE UPLOAD
+
+- Upload images from phone gallery.
+- Support JPG, JPEG, PNG and supported image formats.
+- Preview uploaded images.
+- Upload multiple images.
+- Remove or replace selected images.
+- Support image attachments in conversations.
+
+CAMERA SCANNING
+
+- Open device camera.
+- Capture photographs.
+- Scan textbook pages.
+- Scan charts.
+- Scan printed financial documents.
+- Scan handwritten notes.
+- Detect document boundaries.
+- Crop and rotate.
+- Correct perspective.
+- Retake and preview.
+
+OCR
+
+Use text-recognition technology to extract:
+
+- Printed text.
+- Numbers.
+- Tables.
+- Financial formulas.
+- Headings.
+- Recognizable handwritten text where supported.
+
+AI VISION
+
+The AI must be able to:
+
+- Describe images.
+- Explain charts.
+- Read visible chart labels.
+- Interpret textbook pages.
+- Summarize documents.
+- Identify financial tables.
+- Explain mathematical formulas.
+- Compare multiple uploaded images.
+- Answer questions about uploaded images.
+
+DOCUMENTS
+
+Support suitable PDF and document uploads.
+
+Provide document previews, extraction, summarization and AI question-answering.
+
+Handle large documents, unsupported formats and processing failures gracefully.
+
+Never claim OCR or image recognition is perfect.
+
+======================================================================
+8. COMPLETE GLOBAL MARKET COVERAGE
+======================================================================
+
+Support these financial markets.
+
+FOREX
+
+Major pairs:
+
+- EUR/USD.
+- GBP/USD.
+- USD/JPY.
+- USD/CHF.
+- AUD/USD.
+- NZD/USD.
+- USD/CAD.
+
+Minor pairs:
+
+- EUR/GBP.
+- EUR/JPY.
+- GBP/JPY.
+- EUR/CHF.
+- AUD/JPY.
+- GBP/CHF.
+- CAD/JPY.
+- NZD/JPY.
+- EUR/AUD.
+- GBP/AUD.
+- EUR/CAD.
+
+Exotic and emerging-market pairs:
+
+- USD/ZAR.
+- USD/TRY.
+- USD/MXN.
+- USD/SGD.
+- USD/THB.
+- USD/SEK.
+- USD/NOK.
+- USD/PLN.
+- USD/HUF.
+- USD/CNH.
+
+Support expansion as new instruments and providers become available.
+
+PRECIOUS METALS
+
+- Gold.
+- Silver.
+- Platinum.
+- Palladium.
+
+ENERGY
+
+- WTI crude oil.
+- Brent crude oil.
+- Natural gas.
+- LNG-related research.
+
+AGRICULTURAL COMMODITIES
+
+- Wheat.
+- Corn.
+- Soybeans.
+- Coffee.
+- Sugar.
+- Cocoa.
+- Cotton.
+
+GLOBAL INDICES
+
+- Dow Jones.
+- Nasdaq-100.
+- S&P 500.
+- DAX.
+- FTSE 100.
+- Nikkei 225.
+- Hang Seng.
+- CAC 40.
+- Euro Stoxx 50.
+- Russell 2000.
+
+ADDITIONAL MARKETS
+
+- Individual equities.
+- Government bonds.
+- Corporate bonds.
+- Cryptocurrencies.
+- Digital assets.
+- Stablecoins.
+
+Market coverage must be determined by available, properly licensed data providers.
+
+======================================================================
+9. LIVE MARKET INTELLIGENCE
+======================================================================
+
+Build a market-data service that retrieves available information from authorized providers.
+
+Display:
+
+- Instrument name.
+- Symbol.
+- Current or latest available price.
+- Price change.
+- Percentage change.
+- High and low where available.
+- Trading volume where available.
+- Market status.
+- Data timestamp.
+- Data provider.
+- Delay information.
+
+Implement:
+
+- Market search.
+- Asset categories.
+- Watchlists.
+- Favorites.
+- Historical data.
+- Asset comparison.
+- Market overview.
+
+Never invent missing market prices.
+
+======================================================================
+10. MARKET ANALYSIS ENGINE
+======================================================================
+
+Build an advanced educational market-analysis engine.
+
+FUNDAMENTAL ANALYSIS
+
+- Macroeconomic conditions.
+- Inflation.
+- Employment.
+- GDP.
+- Interest rates.
+- Central-bank policy.
+- Government debt.
+- Economic growth.
+- Commodity supply and demand.
+- Geopolitical developments.
+- Capital flows.
+
+TECHNICAL ANALYSIS
+
+- Candlestick patterns.
+- Market trends.
+- Support and resistance.
+- Moving averages.
+- RSI.
+- MACD.
+- Bollinger Bands.
+- ATR.
+- Stochastic.
+- ADX.
+- VWAP.
+- Fibonacci concepts.
+- Chart patterns.
+- Market structure.
+- Volatility.
+
+ADVANCED MARKET CONCEPTS
+
+- Break of Structure.
+- Change of Character.
+- Liquidity pools.
+- Fair Value Gaps.
+- Order blocks.
+- Displacement.
+- Premium and discount.
+- Correlation.
+- Intermarket relationships.
+- Market depth where data is available.
+
+Explain the limitations and subjective nature of advanced chart concepts.
+
+======================================================================
+11. MANDATORY MARKET SCENARIO ENGINE
+======================================================================
+
+Every market research request must receive a useful analytical response.
+
+Do not return only a generic refusal when the application can still explain available evidence.
+
+Every report must evaluate:
+
+1. Bullish scenario.
+2. Bearish scenario.
+3. Relative strength of the scenarios.
+4. Higher-timeframe conditions.
+5. Lower-timeframe evidence.
+6. Fundamental influences.
+7. Technical influences.
+8. Relevant news.
+9. Economic-event risks.
+10. Volatility.
+11. Missing information.
+12. Important confirmation conditions.
+13. Invalidation conditions.
+14. Potential market scenarios.
+15. Research tips.
+
+Use four conclusion categories:
+
+- BULLISH SCENARIO.
+- BEARISH SCENARIO.
+- DEVELOPING SCENARIO.
+- NO ESTABLISHED SETUP.
+
+Even when evidence is weak, explain both bullish and bearish possibilities.
+
+Never manufacture certainty or a numerical confidence score.
+
+Do not provide personalized executable trading orders, real-money entry instructions, stop-loss or take-profit instructions, leverage settings or automated order execution. Explain hypothetical price scenarios, invalidation concepts, timing considerations and risk calculations for educational research.
+
+======================================================================
+12. MULTI-TIMEFRAME RESEARCH
+======================================================================
+
+Cover:
+
+- D1.
+- H4.
+- H1.
+- M30.
+- M15.
+- M5.
+- M1.
+
+Explain how higher and lower timeframes relate.
+
+Display the evidence available for each timeframe.
+
+Identify disagreements between timeframes.
+
+Never invent missing candles or historical data.
+
+======================================================================
+13. ECONOMIC CALENDAR
+======================================================================
+
+Build a comprehensive economic-calendar module.
+
+Include:
+
+- Event name.
+- Country.
+- Currency.
+- Event date.
+- Event time.
+- Previous value.
+- Forecast value.
+- Actual value.
+- Revision information.
+- Importance.
+- Source.
+
+Support:
+
+- CPI.
+- PCE.
+- PPI.
+- NFP.
+- GDP.
+- PMI.
+- Employment.
+- Central-bank decisions.
+- Interest-rate announcements.
+- Treasury auctions.
+- Retail sales.
+- Trade balances.
+
+Provide explanations of how economic releases can affect different financial markets.
+
+======================================================================
+14. GLOBAL NEWS INTELLIGENCE
+======================================================================
+
+Collect information from authorized news sources and official institutions.
+
+Research:
+
+- Central-bank announcements.
+- Government policies.
+- Elections.
+- International conflicts.
+- Sanctions.
+- Tariffs.
+- Supply-chain disruptions.
+- Energy developments.
+- Economic reports.
+- Financial-market events.
+
+Distinguish confirmed information from preliminary reporting and analysis.
+
+Provide publication dates and source links.
+
+Never present old news as new.
+
+======================================================================
+15. TRADING ACADEMY
+======================================================================
+
+Integrate the complete ABOY JUNIOR TRADER curriculum:
+
+18 volumes and 74 chapters.
+
+The Academy must support:
+
+- Detailed lessons.
+- Beginner explanations.
+- Advanced explanations.
+- Historical examples.
+- Mathematical derivations.
+- Worked examples.
+- Diagrams.
+- Tables.
+- Exercises.
+- Examinations.
+- Answer marking.
+- Explanations.
+- Learning progress.
+- Bookmarks.
+- Lesson history.
+- Search.
+- Glossary.
+- Formula library.
+
+Use the following 18 volumes:
+
+1. Understanding Financial Markets from Zero.
+2. Complete Forex Education.
+3. Precious Metals and Commodities.
+4. Global Stock Markets and Indices.
+5. Cryptocurrency and Digital Assets.
+6. Complete Macroeconomics.
+7. Central Banks and Monetary Policy.
+8. Bonds and Interest-Rate Markets.
+9. Economic Calendars and Global News.
+10. Technical Analysis.
+11. Advanced Market Structure.
+12. Volatility, Correlation and Intermarket Analysis.
+13. Derivatives and Advanced Financial Products.
+14. Financial Mathematics and Risk.
+15. Historical Financial Case Studies.
+16. Professional Market Research.
+17. Research Technology and AI.
+18. Financial Intelligence Capstone.
+
+Do not treat chapter titles as completed lessons. Develop the actual lesson content in detail.
+
+======================================================================
+16. QUANTITATIVE RESEARCH LABORATORY
+======================================================================
+
+Provide educational calculators and analytical tools.
+
+Include:
+
+- Percentages.
+- Returns.
+- Compounding.
+- Present value.
+- Future value.
+- Discounting.
+- Currency conversion.
+- Pip-value concepts.
+- Volatility.
+- Standard deviation.
+- Correlation.
+- Covariance.
+- Regression.
+- Bond mathematics.
+- Duration.
+- Convexity.
+- Drawdown.
+- Probability.
+- Statistical distributions.
+
+Support historical-data analysis and educational backtesting.
+
+Explain look-ahead bias, overfitting, data leakage and transaction-cost limitations.
+
+======================================================================
+17. HISTORICAL FINANCIAL CASE STUDIES
+======================================================================
+
+Include detailed educational investigations of:
+
+- 2008 financial crisis.
+- Swiss franc shock of 2015.
+- Brexit in 2016.
+- COVID-19 market crisis.
+- 2021–2023 inflation and tightening.
+- 2023 banking stress.
+- Historical oil shocks.
+- Gold-market events.
+- Currency crises.
+- Sovereign-debt crises.
+- Cryptocurrency market cycles.
+
+Use verifiable historical sources.
+
+======================================================================
+18. RESEARCH REPORT GENERATOR
+======================================================================
+
+Generate structured reports:
+
+- Daily market intelligence.
+- Weekly market intelligence.
+- Monthly market intelligence.
+- Asset-specific research.
+- Economic-event reports.
+- Multi-market reports.
+- Historical case studies.
+
+Every report should include:
+
+- Executive summary.
+- Data timestamps.
+- Sources.
+- Fundamental research.
+- Technical research where relevant.
+- Bullish and bearish scenarios.
+- Evidence comparison.
+- Uncertainty.
+- Educational conclusions.
+- Important research tips.
+
+Support saved reports and PDF export.
+
+======================================================================
+19. COMMAND SYSTEM
+======================================================================
+
+Support natural-language commands and optional shortcuts:
+
+- FULL MARKET INTELLIGENCE.
+- SCAN ALL MARKETS.
+- DAILY MARKET REPORT.
+- H4 MARKET REPORT.
+- ECONOMIC CALENDAR.
+- NEWS ANALYSIS.
+- MARKET SHIFT.
+- GENERATE SETUP ANALYSIS.
+- REVIEW MY RESEARCH.
+- DATA VERIFICATION.
+- PREVIOUS ANALYSIS AUDIT.
+
+Commands must trigger genuine backend operations and AI workflows, not canned responses.
+
+======================================================================
+20. NOTIFICATIONS
+======================================================================
+
+Support user-controlled notifications for:
+
+- Important economic events.
+- New research reports.
+- Selected market updates.
+- Saved lesson reminders.
+- Account security events.
+
+Respect Android notification permissions and user preferences.
+
+======================================================================
+21. BACKEND AND DATABASE
+======================================================================
+
+Create a secure backend with clear separation of responsibilities.
+
+Suggested services:
+
+- Authentication.
+- AI orchestration.
+- Market data.
+- Economic calendar.
+- News intelligence.
+- Image processing.
+- Document processing.
+- Research generation.
+- Academy.
+- User progress.
+- Notifications.
+
+Use PostgreSQL for persistent server-side records and Room for local storage.
+
+Implement database migrations and backups.
+
+======================================================================
+22. SECURITY
+======================================================================
+
+- Never embed secret API credentials in the APK.
+- Use secure authentication.
+- Validate API requests.
+- Protect user documents.
+- Use HTTPS.
+- Enforce access permissions.
+- Protect personal data.
+- Apply rate limiting.
+- Record appropriate audit events.
+- Provide account deletion.
+- Follow applicable provider licensing and privacy requirements.
+
+======================================================================
+23. OFFLINE FUNCTIONALITY
+======================================================================
+
+Provide appropriate offline access to:
+
+- Downloaded lessons.
+- Saved reports.
+- Saved conversations where stored locally.
+- Previously viewed educational resources.
+- Selected glossary entries.
+
+Clearly indicate when market information is unavailable or outdated.
+
+Never label cached information as live.
+
+======================================================================
+24. QUALITY ASSURANCE
+======================================================================
+
+Test:
+
+- Every screen.
+- Every navigation path.
+- Every major feature.
+- Image upload.
+- Camera capture.
+- OCR.
+- PDF upload.
+- AI responses.
+- Market-data integration.
+- Economic-calendar integration.
+- Database operations.
+- Authentication.
+- Notifications.
+- Offline behavior.
+- Security.
+- Performance.
+- Android compatibility.
+
+Do not mark a feature complete merely because its screen exists.
+
+======================================================================
+25. DEVELOPMENT EXECUTION
+======================================================================
+
+Build in integrated stages:
+
+Stage 1: Project foundation and application architecture.
+
+Stage 2: Visual system, navigation and complete screen implementation.
+
+Stage 3: Authentication, database and backend.
+
+Stage 4: AI assistant and conversation history.
+
+Stage 5: Image scanning, OCR and document intelligence.
+
+Stage 6: Trading Academy and learning progress.
+
+Stage 7: Market data and global market dashboards.
+
+Stage 8: Technical and fundamental research.
+
+Stage 9: Economic calendar and news intelligence.
+
+Stage 10: Quantitative research and calculators.
+
+Stage 11: Report generation and notifications.
+
+Stage 12: Full testing, optimization and release.
+
+Implement and test each stage before proceeding to dependent features.
+
+======================================================================
+26. DELIVERABLES
+======================================================================
+
+Produce:
+
+1. Complete Android Studio project.
+2. Complete Kotlin source code.
+3. Backend source code.
+4. Database schema and migrations.
+5. API documentation.
+6. Configuration guide.
+7. Environment-variable template.
+8. Setup instructions.
+9. Testing report.
+10. Verification report.
+11. README.
+12. Release APK when the build environment and required configuration are available.
+
+Never claim an APK, integration or feature is working unless it has actually been built and tested.
+
+======================================================================
+27. FINAL DEVELOPMENT PRINCIPLE
+======================================================================
+
+ABOY JUNIOR TRADER AI must be developed as one integrated, maintainable, secure and expandable Android product.
+
+Do not omit previously specified features.
+
+Maintain a master feature register throughout development.
+
+When a new requirement is introduced, update the specification and implementation plan.
+
+Do not replace real functionality with placeholder buttons, static mock data or canned AI answers.
+
+Build the actual application systematically, with clear progress reporting and verified deliverables.
+
+BEGIN DEVELOPMENT OF ABOY JUNIOR TRADER AI.

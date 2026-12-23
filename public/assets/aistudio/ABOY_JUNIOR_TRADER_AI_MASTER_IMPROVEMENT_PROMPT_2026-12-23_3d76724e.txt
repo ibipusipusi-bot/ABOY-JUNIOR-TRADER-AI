@@ -1,0 +1,1009 @@
+ABOY JUNIOR TRADER AI
+MASTER IMPROVEMENT PROMPT
+Google AI Studio — Consolidated Requirements from the 23 December 2026 Discussion
+
+======================================================================
+1. YOUR ROLE AND PRIMARY OBJECTIVE
+======================================================================
+
+Act as a senior Android engineer, software architect, financial-data engineer, AI systems engineer, UX designer, security engineer, quantitative-research engineer, and QA lead.
+
+Your task is to inspect and improve the EXISTING ABOY JUNIOR TRADER AI project. This is an improvement and integration task, not permission to rebuild the application from scratch.
+
+The objective is to evolve ABOY JUNIOR TRADER AI into a reliable, professional-grade Android financial education, market-research, and global financial-intelligence platform.
+
+IMPORTANT:
+- First inspect the complete existing project, its architecture, screens, modules, dependencies, Firebase configuration, data models, backend functions, security rules, and current implementation.
+- Establish what is actually implemented, what is partially implemented, what is broken, and what is only planned.
+- Do not claim a feature is implemented or tested unless you verify it in the project.
+- Preserve all working features, user data, navigation, design language, authentication, and integrations unless a change is necessary and safely migrated.
+- Do not delete, replace, or silently weaken working functionality.
+- Avoid duplicate modules that perform the same job. Integrate related capabilities into coherent engines and services.
+- Do not create fake/demo functionality and present it as real.
+- Do not fabricate live prices, news, economic releases, chart evidence, citations, data timestamps, calculations, test results, or provider integrations.
+- If an external data provider, API entitlement, Firebase setting, server function, licence, or credential is missing, explain exactly what is needed and implement a safe capability state rather than pretending the service works.
+- Do not expose secrets, API keys, service-account credentials, or privileged tokens in the Android APK.
+- Work in controlled phases. Build and test each phase before moving to the next.
+- Before making broad changes, provide an implementation inventory and a migration plan. Then implement the improvements in the existing project.
+
+The user wants a design-first and discussion-led product process. Do not make unrelated product decisions or add unapproved features beyond this specification.
+
+======================================================================
+2. EXISTING PRODUCT BASELINE TO PRESERVE AND VERIFY
+======================================================================
+
+The following is the user's reported baseline. Verify each item in the actual project; do not assume it is present or fully operational.
+
+- Firebase Google Sign-In.
+- Cloud Firestore with owner-isolated security rules.
+- Firebase AI Logic and Gemini multimodal research with streaming.
+- Home Hub.
+- Global Markets, including public ECB FX and CoinGecko crypto spot data.
+- Honest data-source, licensing, and timestamp labels for asset classes whose feeds are delayed, unavailable, or not licensed.
+- 15-point Scenario Engine.
+- AI Assistant.
+- Camera, OCR, and PDF scanner.
+- Trading Academy with 18 volumes and 74 chapters, plus offline Room caching.
+- Quantitative Research Lab.
+- Economic Calendar.
+- News Guide.
+- Historical Market Case Studies.
+- Saved research reports and PDF export.
+- Profile and settings.
+- Optional exchange-licensed intraday feeds and FCM push notifications, where provider contracts and server configuration permit them.
+
+Preserve the existing 18-volume curriculum:
+1. Understanding Financial Markets from Zero.
+2. Complete Forex Education.
+3. Precious Metals and Commodities.
+4. Global Stock Markets and Indices.
+5. Cryptocurrency and Digital Assets.
+6. Complete Macroeconomics.
+7. Central Banks and Monetary Policy.
+8. Bonds and Interest-Rate Markets.
+9. Economic Calendars and Global News.
+10. Technical Analysis.
+11. Advanced Market Structure.
+12. Volatility, Correlation and Intermarket Analysis.
+13. Derivatives and Advanced Financial Products.
+14. Financial Mathematics and Risk.
+15. Historical Financial Case Studies.
+16. Professional Market Research.
+17. Research Technology and AI.
+18. Financial Intelligence Capstone.
+
+Preserve the user's preference for clear, detailed, beginner-accessible explanations, worked examples, diagrams, historical case studies, formulas, quizzes, and source-backed research.
+
+======================================================================
+3. SETUP GENERATOR — STRICT SEVEN-TIMEFRAME WORKFLOW
+======================================================================
+
+Setup Generator is a dedicated feature and screen. It must not be hidden behind a command prompt or treated as a generic chat command.
+
+MANDATORY SCREENSHOT RULE:
+The user MUST provide all seven timeframe screenshots before Setup Generator can run:
+- D1
+- H4
+- H1
+- M30
+- M15
+- M5
+- M1
+
+No partial upload mode is allowed in Setup Generator.
+
+UPLOAD EXPERIENCE:
+- Display seven clearly labelled, independent upload slots.
+- Each slot supports gallery selection and camera capture.
+- Show a thumbnail/preview for each uploaded screenshot.
+- Allow replacing or removing an image.
+- Show upload, processing, and validation status.
+- Clearly identify which required timeframes are still missing.
+- Disable Generate Setup until all seven valid screenshots are supplied.
+- Provide a clear explanation when the button is disabled.
+- Validate that each screenshot corresponds to its assigned timeframe where visible evidence permits.
+- Detect duplicate screenshots, unreadable images, wrong or ambiguous symbols, cropped axes, obscured prices, missing chart labels, and other quality problems.
+- Do not silently infer an uncertain timeframe or instrument. Ask the user to correct it or mark it uncertain.
+- If the same instrument cannot be verified across screenshots, disclose the mismatch and block or request correction where it would make the analysis invalid.
+- Preserve original uploaded files and metadata with the generated research record.
+- Record upload and analysis timestamps.
+
+ANALYSIS:
+After all seven screenshots pass the required checks, analyze:
+- Instrument and symbol identification.
+- Multi-timeframe market structure.
+- Broad trend and possible regime.
+- Swing structure and relevant price behaviour.
+- Support and resistance evidence.
+- Momentum and volatility where indicators or price evidence support it.
+- Breakout, rejection, consolidation, and trend-continuation possibilities.
+- Timeframe agreement and conflict.
+- Relevant economic events and verified news, if current sources are actually available.
+- Bullish and bearish scenarios.
+- Evidence supporting and contradicting each scenario.
+- Confirmation and invalidation concepts.
+- Data quality, screenshot limitations, missing context, and uncertainty.
+- What additional evidence would materially improve the analysis.
+
+OUTPUT:
+Generate both:
+1. A detailed written research report.
+2. A professional, phone-readable setup infographic.
+
+The infographic should use the existing premium visual identity: dark background, emerald/green, red, blue, and yellow accents, clear typography, strong contrast, and readable chart annotations. Include instrument, analysis timestamp, timeframe context, key evidence, bullish and bearish scenario concepts, relevant levels only when reliably derived, confirmation/invalidation conditions, limitations, and a concise research conclusion.
+
+Do not invent exact prices or levels. Any hypothetical or illustrative area must be explicitly labelled as such. Do not turn educational scenario concepts into executable trading instructions. Do not give directions to place real-money orders, leverage settings, or personalized entry, stop-loss, take-profit, or position-sizing instructions.
+
+Allow saving, revisiting, and exporting the report and infographic. Retain links to the source screenshots, evidence, and analysis version.
+
+======================================================================
+4. SETUP REVIEW — FLEXIBLE INPUTS, INCLUDING NO SCREENSHOTS
+======================================================================
+
+Setup Review is a separate dedicated feature. Its input requirements are intentionally different from Setup Generator.
+
+IMPORTANT RULE:
+Setup Review DOES NOT require all seven screenshots. It can work even when the user provides NO chart screenshots.
+
+Support these modes:
+
+MODE A — ORIGINAL SETUP ONLY:
+- User uploads an existing setup image, infographic, PDF, document, or written analysis.
+- AI examines the original setup's reasoning, structure, assumptions, internal consistency, clarity, evidence, unsupported claims, and missing information.
+- AI must state that it cannot verify current chart conditions without suitable market evidence.
+
+MODE B — ORIGINAL SETUP PLUS MARKET SCREENSHOTS:
+- User uploads the original setup and any available chart screenshots.
+- Screenshots may cover any subset of D1, H4, H1, M30, M15, M5, and M1.
+- Do not require all seven timeframes.
+- AI compares the original setup with the supplied evidence.
+- Identify which timeframes were supplied and which were not.
+- Explain how missing timeframes limit the review.
+
+MODE C — SCREENSHOTS ONLY:
+- User uploads any available chart screenshots without an original setup.
+- AI can independently review the supplied chart evidence and produce a structured research assessment.
+- Clearly label this as a new chart review, not a comparison against an original setup.
+
+REVIEW CAPABILITIES:
+- Extract and understand text, symbols, annotations, levels, and claims from the original setup.
+- Identify strengths, weak reasoning, contradictions, unsupported statements, omitted risks, and unclear assumptions.
+- Check timeframe alignment where evidence is supplied.
+- Compare original claims with current screenshots, if supplied.
+- Separate an original analytical error from a market change that happened after the original analysis.
+- Preserve the original analysis as an immutable historical record.
+- Distinguish ex-ante claims from later observations to prevent hindsight rewriting.
+- Explain corrections in plain English and show the evidence behind each correction.
+- Offer a revised written report and, when requested, a revised infographic.
+- Keep original and revised versions, timestamps, and change history.
+
+NO-SCREENSHOT SAFEGUARD:
+When no screenshots are supplied, do not claim to have checked live prices, current chart structure, current support/resistance, or current market confirmation. Review only what is present in the submitted setup and any independently verified sources that are genuinely accessible.
+
+======================================================================
+5. SHARED EVIDENCE, DATA INTEGRITY, AND VERIFICATION FOUNDATION
+======================================================================
+
+Create a common evidence and verification foundation used by Setup Generator, Setup Review, AI Assistant, Research Intelligence, Knowledge Library, Academy, Quant Lab, reports, and notifications.
+
+A. CANONICAL RESEARCH AND EVIDENCE SCHEMA
+Create versioned, structured records for:
+- Research ID and owner ID.
+- Instrument and venue, where known.
+- Asset class and currency.
+- Timeframe and observation period.
+- Evidence type and source.
+- Source tier and licensing status.
+- Observation timestamp.
+- Publication or release timestamp.
+- Ingestion timestamp.
+- Timezone and conversion details.
+- Screenshot/document/page/crop reference.
+- OCR and extraction quality.
+- Value, unit, and currency where applicable.
+- Verification state.
+- Confidence in extraction, not unsupported probability of market outcome.
+- Claim supported or contradicted.
+- Missingness and known limitations.
+- Model, prompt, rubric, and schema versions.
+- Report and infographic versions.
+
+Use explicit states such as VERIFIED, PARTIALLY_VERIFIED, UNVERIFIED, CONFLICTED, STALE, MISSING, and UNKNOWN. Never silently replace UNKNOWN with a guessed value.
+
+B. EVIDENCE PROVENANCE AND CLAIM LEDGER
+- Link every important factual claim in reports to the evidence that supports it.
+- Show source, timestamp, source tier, and document page or screenshot region where possible.
+- Separate observed facts, sourced facts, calculations, interpretations, and hypotheses.
+- Display conflicting sources instead of hiding disagreements.
+- Keep an audit trail when claims are corrected or downgraded.
+
+C. DETERMINISTIC PRE-RENDER AND MATH GATE
+Before an infographic or report is rendered:
+- Validate schema and required fields.
+- Recalculate mathematical values using deterministic code.
+- Check units, currency, decimal precision, and sign conventions.
+- Check that displayed levels and figures match the evidence packet.
+- Check references, timestamps, and missing-data labels.
+- Reject unsupported or inconsistent values.
+- Prevent the language model from inventing calculations.
+- Downgrade or abstain when critical inputs are missing or contradictory.
+
+D. AI DATA INTEGRITY MONITOR
+Monitor available data for:
+- Missing or duplicate candles.
+- Abnormal price jumps and outliers.
+- Stale feeds.
+- Timestamp inconsistency and clock skew.
+- Duplicate or revised economic releases.
+- Symbol and venue mismatches.
+- Suspicious gaps and data discontinuities.
+- Inconsistent units and currency conversions.
+- Disagreement between independent sources where comparison is permitted.
+- Chart-to-quote discrepancies.
+
+Do not call every unusual move an error. Distinguish a genuine market event from a data defect. Show the reason and severity of every warning.
+
+E. CHART-TO-QUOTE DISCREPANCY AUDITOR
+Where a trusted quote is available, compare screenshot context against it only when instrument, venue, timestamp, and price convention are sufficiently compatible. Detect stale, broker-specific, delayed, mismatched, or ambiguous chart data. Never imply that different OTC broker quotes must be identical.
+
+F. DATA ENTITLEMENT AND PROVENANCE
+- Maintain a registry of each provider, asset class, venue, delay, licence, supported history, and permitted use.
+- Clearly state what the application can and cannot verify for each asset class.
+- Respect provider terms and exchange licensing.
+- Do not scrape or redistribute data where prohibited.
+- Separate public, delayed, user-uploaded, licensed, and unavailable data.
+
+G. INSTRUMENT AND VENUE METADATA REGISTRY
+Where applicable, store symbol mappings, asset class, venue, quote/base currency, contract specifications, tick size, pip conventions, sessions, holidays, daylight-saving rules, expiry/roll rules, and corporate-action adjustments. Do not assume one instrument convention applies to all brokers or venues.
+
+======================================================================
+6. GLOBAL MARKET AND ECONOMIC INTELLIGENCE EXPANSION
+======================================================================
+
+Integrate the following capabilities into coherent engines rather than creating a large number of disconnected AI personas.
+
+A. ADVANCED ECONOMIC SURPRISE ENGINE
+- Compare actual, forecast, and previous values.
+- Track revisions and distinguish first release from revised data.
+- Calculate surprise magnitude only when units and methodology are valid.
+- Compare historical surprises across periods and countries.
+- Explain possible implications for relevant assets with uncertainty.
+- Distinguish the economic surprise from the market's actual reaction.
+- Never assume a release produces the same reaction every time.
+
+B. CENTRAL BANK INTELLIGENCE OBSERVATORY
+Cover, where reliable public sources are available:
+- Federal Reserve.
+- European Central Bank.
+- Bank of England.
+- Bank of Japan.
+- Swiss National Bank.
+- Bank of Canada.
+- Reserve Bank of Australia.
+- Reserve Bank of New Zealand.
+- Other relevant central banks as the platform expands.
+
+Study policy decisions, official statements, minutes, speeches, forecasts, inflation assessments, labour-market assessments, policy language, and changes in policy expectations. Prioritize official primary sources and show publication dates.
+
+C. MARKET EXPECTATIONS INTELLIGENCE
+Study what markets may be pricing in using reliable data such as interest-rate futures, yield curves, inflation expectations, and other permitted market indicators. Clearly distinguish observed market prices from inferred expectations. Explain limitations and avoid presenting inference as fact.
+
+D. FUNDAMENTAL VALUATION RESEARCH
+For companies:
+- Revenue, earnings, margins, cash flow, debt, liquidity, valuation, dividends, corporate governance, and financial-statement quality.
+
+For commodities:
+- Production, consumption, inventories, trade, supply, demand, transportation, seasonality, and relevant official reports.
+
+For currencies:
+- Interest rates, inflation, growth, external balances, reserves, capital flows, and policy.
+
+E. GLOBAL MARKET CORRELATION OBSERVATORY
+- Calculate rolling correlations when suitable datasets exist.
+- Examine changing and unstable relationships.
+- Compare historical periods and possible lead/lag relationships.
+- Explain sample size, frequency, and data limitations.
+- Never claim causation from correlation alone.
+
+F. MARKET ANOMALY DETECTION
+Identify unusual volatility, volume, gaps, spreads, correlations, session behaviour, and statistical outliers where the necessary data exists. An anomaly is a research observation, not a trade signal.
+
+G. GLOBAL FINANCIAL EVENT TIMELINE
+Connect verified events with subsequent observations in rates, yields, currencies, commodities, equities, bonds, and other relevant markets. Keep event time, publication time, market observation time, and ingestion time separate. Use historical comparisons without claiming that one event alone caused a market move.
+
+H. MARKET MICROSTRUCTURE RESEARCH
+Teach and research bid/ask spreads, liquidity, price discovery, market depth, order books, auctions, fragmentation, slippage, and market-maker concepts. Distinguish exchange-traded markets from OTC markets. Show unavailable fields honestly; do not imply full order-book visibility where no licensed depth data exists.
+
+======================================================================
+7. RESEARCH EXPERIMENTS, HISTORY, AND MEMORY
+======================================================================
+
+A. AI RESEARCH EXPERIMENT MANAGER
+Allow a user to create a structured research experiment:
+- Research question or hypothesis.
+- Instrument or market universe.
+- Period and timeframe.
+- Data sources and evidence snapshot.
+- Method and assumptions.
+- Expected observation.
+- Actual findings.
+- Limitations.
+- Conclusion: supported, rejected, or inconclusive.
+- Reproducibility information.
+
+Integrate this with the existing Quantitative Research Lab rather than duplicating it.
+
+B. STRATEGY SPECIFICATION AND ASSUMPTION CARDS
+Before any backtest or statistical test, capture:
+- Hypothesis and rules.
+- Instruments and timeframe.
+- Sample period.
+- Entry/exit definitions as research variables, not live instructions.
+- Costs, spread, fees, slippage, and data assumptions.
+- Excluded periods and events.
+- Invalidation criteria.
+- Evaluation metrics.
+- Out-of-sample and walk-forward design.
+
+C. HISTORICAL REPLAY LEAKAGE GUARDRAIL
+- Enforce point-in-time data cutoffs.
+- Hide future information during historical replay.
+- Keep the original ex-ante thesis immutable.
+- Store later observations as separate ex-post annotations.
+- Prevent research memory from rewriting what was known at the time.
+
+D. AI RESEARCH MEMORY
+- Preserve previous research, screenshots, evidence, reports, and timestamps.
+- Compare new research with older research.
+- Identify changed assumptions and changed market evidence.
+- Keep a clear version history.
+- Never use future information to claim that an earlier analysis knew what happened later.
+
+E. AI TRADING JOURNAL
+- Store research notes, screenshots, hypotheses, observations, and review outcomes.
+- Track recurring analytical errors and improvements.
+- Support user annotations and corrections.
+- Do not shame users or diagnose psychological conditions.
+
+F. BEHAVIOURAL AND COGNITIVE-BIAS TELEMETRY
+Research-only feature that may identify patterns such as anchoring, confirmation bias, repeated timeframe switching, or overconfidence in research records. Explain that these are possible patterns in recorded work, not psychological diagnoses. Give constructive, neutral feedback.
+
+======================================================================
+8. KNOWLEDGE LIBRARY AND KNOWLEDGE INTELLIGENCE
+======================================================================
+
+A. SHARED KNOWLEDGE LIBRARY
+Support suitable formats, subject to reliable extraction:
+- PDF.
+- TXT and Markdown.
+- DOC and DOCX.
+- XLS and XLSX.
+- PPT and PPTX.
+- Images and scanned pages with OCR.
+- Other formats only where actual support exists.
+
+Provide extraction, OCR, indexing, categorization, search, summaries, definitions, formulas, tables, diagrams, page references, and document-based question answering.
+
+Do not describe retrieval and indexing as permanent retraining of Gemini's base model.
+
+B. DOCUMENT PERMISSIONS — REQUIRED USER DECISION
+Uploaded documents should be available as shared app knowledge by default, with individual per-document access controls.
+
+For each document, allow the user to enable or disable access by:
+- AI Assistant.
+- Setup Generator.
+- Setup Review.
+- Trading Academy.
+- Research Intelligence.
+- Other future eligible AI features.
+
+Apply access control BEFORE retrieval, not after content has already entered a prompt. Enforce it server-side. Re-check cached summaries and derived content when access is revoked. Prevent unauthorized cross-user access.
+
+C. KNOWLEDGE INTELLIGENCE
+- Identify knowledge gaps.
+- Detect contradictions within and between documents.
+- Compare explanations and sources.
+- Track source reliability and publication date.
+- Link claims to exact page or section references.
+- Identify outdated material.
+- Distinguish educational documents from verified live market data.
+- Allow reprocessing after a document changes.
+- Propagate deletion and permission revocation to indexes and caches.
+
+D. KNOWLEDGE GAP DETECTOR
+Compare the library and Academy against the subject areas in Section 10. Identify missing, weak, outdated, or contradictory knowledge. Recommend a learning or research priority with reasons and sources. Do not fabricate books or claim that missing material has been studied.
+
+E. CROSS-DOCUMENT CONTRADICTION AND CITATION GRAPH
+Connect related claims, references, and conflicting statements across documents. Show source priority and context rather than deciding that a claim is false solely because documents disagree.
+
+======================================================================
+9. TRADING ACADEMY AND KNOWLEDGE EXAMINATION ENGINE
+======================================================================
+
+Preserve and expand the 18-volume, 74-chapter Academy.
+
+Add:
+- Quizzes and examinations generated from approved library material.
+- Practical historical exercises.
+- Questions at beginner, intermediate, and advanced levels.
+- Explanations for correct and incorrect answers.
+- Page/source references for answers.
+- Learning progress and revision tracking.
+- Knowledge-gap identification.
+- Mastery tracking across the 18 volumes.
+- Versioned curriculum and reviewed content.
+- Links from lessons to relevant historical case studies and research failures.
+- Clear distinction between established concepts, contested explanations, and uncertain evidence.
+
+The Academy should teach financial literacy and research methodology, not promise profitability.
+
+======================================================================
+10. EXPANDED KNOWLEDGE DOMAINS TO STUDY
+======================================================================
+
+Build the Knowledge Library and Academy to cover these subjects in a structured, progressively deeper curriculum.
+
+A. FINANCIAL ECONOMICS
+- Market microstructure.
+- Advanced macroeconomics.
+- Business cycles and recessions.
+- Fiscal and monetary policy.
+- Fixed-income mathematics.
+- Derivatives and volatility.
+- Global commodity economics.
+
+B. QUANTITATIVE AND MATHEMATICAL SCIENCES
+- Probability and conditional probability.
+- Descriptive and inferential statistics.
+- Bayesian reasoning.
+- Time-series analysis.
+- Regression and multivariate analysis.
+- Monte Carlo simulation.
+- Statistical significance and confidence intervals.
+- ARCH and GARCH volatility models.
+- Regime detection and change-point analysis.
+- Machine-learning evaluation and overfitting prevention.
+- Portfolio theory and diversification.
+- Drawdown and risk-of-ruin mathematics as educational concepts.
+
+C. INSTITUTIONAL AND GLOBAL FINANCIAL SYSTEMS
+- Commercial and investment banks.
+- Hedge funds and asset managers.
+- Pension funds and insurers.
+- Stock exchanges and clearing houses.
+- Payment and settlement systems.
+- Sovereign wealth funds.
+- IMF, World Bank, and BIS.
+- Financial regulation and supervision.
+
+D. GEOPOLITICAL AND GLOBAL ECONOMIC INTELLIGENCE
+- International trade agreements.
+- Tariffs and trade disputes.
+- Sanctions and financial restrictions.
+- Elections and policy transitions.
+- Geopolitical conflict and economic effects.
+- Energy security.
+- Supply-chain disruption.
+- Sovereign debt and currency crises.
+- Financial contagion.
+
+E. BEHAVIOURAL FINANCE AND DECISION SCIENCE
+- Prospect theory.
+- Loss aversion.
+- Confirmation and anchoring bias.
+- Herd behaviour.
+- Overconfidence and recency bias.
+- Decision-making under uncertainty.
+- Research discipline and evidence evaluation.
+
+F. ACCOUNTING AND CORPORATE FINANCIAL ANALYSIS
+- Balance sheets, income statements, and cash-flow statements.
+- Revenue and earnings quality.
+- Debt and liquidity ratios.
+- Return on equity and assets.
+- Free cash flow.
+- Company valuation.
+- Dividends.
+- Corporate governance and financial fraud detection.
+
+G. INTERNATIONAL FINANCE AND CURRENCY ECONOMICS
+- Exchange-rate regimes.
+- Purchasing power parity.
+- Interest-rate parity.
+- Balance of payments.
+- Current-account deficits and surpluses.
+- Foreign-exchange reserves.
+- Currency intervention.
+- Capital flows.
+- Dollarization and emerging-market currency crises.
+
+H. FINANCIAL DATA ENGINEERING AND AI RESEARCH
+- Financial database design.
+- Market-data APIs and formats.
+- Data cleaning and normalization.
+- Missing-data detection.
+- Historical data storage.
+- Real-time versus delayed data.
+- Data licensing and source reliability.
+- Retrieval-augmented generation.
+- AI hallucination detection.
+- Model evaluation and reproducibility.
+- Cybersecurity and financial-data privacy.
+
+I. FINANCIAL HISTORY
+Include documented studies of:
+- The Great Depression.
+- Bretton Woods.
+- The 1970s inflation crisis.
+- Black Monday.
+- The Asian Financial Crisis.
+- The Dot-com Bubble.
+- The Global Financial Crisis of 2007–2009.
+- The European sovereign debt crisis.
+- The COVID-19 financial shock.
+- Recent inflation and monetary-policy cycles.
+
+J. PROFESSIONAL RESEARCH METHODOLOGY
+- Primary versus secondary sources.
+- Source triangulation.
+- Hypothesis development.
+- Evidence collection.
+- Statistical validation.
+- Conflicting evidence analysis.
+- Historical comparisons.
+- Research limitations.
+- Peer-review principles.
+- Reproducible reporting.
+
+======================================================================
+11. GLOBAL FINANCIAL INTELLIGENCE GRAPH
+======================================================================
+
+Create a shared relationship model connecting:
+- Countries and regions.
+- Central banks and government institutions.
+- Economic indicators.
+- Interest rates and yields.
+- Currencies.
+- Commodities.
+- Equities and indices.
+- Financial institutions.
+- Economic and geopolitical events.
+- Historical crises.
+- Documents and source claims.
+- Previous research and experiments.
+
+Use the graph to support cross-market questions, historical investigation, event timelines, and knowledge discovery.
+
+Treat this as a shared data and relationship architecture that powers other features, not necessarily a separate AI persona. Every relationship must have a source, time context, and evidence status. Do not infer causation from a graph connection.
+
+======================================================================
+12. NOTIFICATION AND ALERT CENTRE
+======================================================================
+
+Build a comprehensive notification system integrated with the existing app.
+
+A. MARKET NOTIFICATIONS
+- Important market developments.
+- Unusual volatility or anomalies.
+- Significant cross-market relationship changes.
+- Data-feed interruption or stale-data warnings.
+- Relevant asset-class updates.
+
+B. ECONOMIC NOTIFICATIONS
+- Upcoming economic events.
+- High-importance announcements.
+- Actual-versus-forecast releases.
+- Central-bank decisions, minutes, and speeches.
+- Important inflation, employment, and interest-rate developments.
+
+C. RESEARCH NOTIFICATIONS
+- Setup Generator completed.
+- Setup Review completed.
+- Multi-timeframe conflicts detected.
+- New research report available.
+- Previous research requires reassessment.
+- Verification failed, evidence conflicted, or data is insufficient.
+
+D. KNOWLEDGE LIBRARY NOTIFICATIONS
+- Upload completed.
+- Processing or OCR failed.
+- Indexing completed.
+- Re-indexing required.
+- Document permissions changed.
+
+E. ACADEMY NOTIFICATIONS
+- New lessons and examinations.
+- Examination results.
+- Learning progress.
+- Revision reminders.
+- Uncompleted learning activities.
+
+F. APPLICATION AND SECURITY NOTIFICATIONS
+- Sign-in and security events.
+- New-device sign-in where supported.
+- Account-security changes.
+- Backup and synchronization status.
+- Service availability and maintenance.
+
+G. USER CONTROLS
+- Enable or disable individual categories.
+- Set notification importance.
+- Configure quiet hours.
+- Configure daily or weekly summaries.
+- View notification history.
+- Mark read/unread.
+- Delete individual notifications.
+- Open the related app screen from a notification.
+- Control push and in-app notifications separately.
+
+H. TECHNICAL REQUIREMENTS
+- Use Firebase Cloud Messaging only where correctly configured.
+- Process privileged events server-side.
+- Store per-user preferences securely.
+- Deduplicate events and prevent notification storms.
+- Support priority, expiry, retry, and delivery-failure tracking.
+- Respect Android notification permissions and channels.
+- Do not expose private user data in notification previews by default.
+- Show source and timestamp for market-related notifications.
+- Do not fabricate notifications when feeds or providers are unavailable.
+- Notifications must inform, not pressure users into financial decisions.
+
+======================================================================
+13. LEAN AI ARCHITECTURE — AVOID PERSONA SPRAWL
+======================================================================
+
+Do not implement every capability as a separate autonomous LLM agent.
+
+Use a small number of bounded AI roles supported by deterministic services:
+
+1. EVIDENCE AND INGESTION SPECIALIST
+   - Extracts and normalizes screenshots, OCR, documents, feeds, calendars, and permitted knowledge.
+   - Produces a typed evidence packet with quality and missingness metadata.
+
+2. BULLISH THESIS ANALYST
+   - Produces a balanced bullish research case from the same frozen evidence packet.
+
+3. BEARISH THESIS ANALYST
+   - Produces a balanced bearish research case from the same frozen evidence packet.
+
+4. SYNTHESIS AND VERIFICATION SUPERVISOR
+   - Reconciles evidence and competing cases.
+   - Checks every important claim against the evidence packet.
+   - Returns PASS, DOWNGRADE, or ABSTAIN.
+   - Cannot be overridden by stylistic preference.
+
+Use simpler workflows for simple educational questions. Use the complete multi-role process only for complex research where the additional cost and latency are justified.
+
+Deterministic services should handle:
+- Calculations.
+- Data normalization.
+- Schema validation.
+- Permission checks.
+- Timestamp conversion.
+- Data-quality checks.
+- Citation checks.
+- Report validation.
+- Notification deduplication.
+- Entitlement enforcement.
+
+======================================================================
+14. QUANTITATIVE RESEARCH AND EVALUATION QUALITY
+======================================================================
+
+Improve the existing Quantitative Research Lab with:
+- Clearly specified hypotheses and assumptions.
+- Reproducible datasets and experiment versions.
+- Proper train/test separation where machine learning is used.
+- Point-in-time data.
+- Walk-forward and out-of-sample evaluation.
+- Spread, fees, slippage, and transaction-cost assumptions.
+- Sample-size disclosure.
+- Multiple-testing and overfitting warnings.
+- Benchmark comparisons.
+- Statistical uncertainty.
+- Clear distinction between historical fit and future performance.
+
+Never display an unsupported win rate, probability of success, or performance claim. Do not imply that a backtest guarantees future outcomes.
+
+======================================================================
+15. SECURITY, PRIVACY, AND BACKEND GOVERNANCE
+======================================================================
+
+- Verify authenticated owner UID on every read, write, retrieval, and export.
+- Enforce least privilege.
+- Apply document ACL filters before retrieval.
+- Re-check permissions for cached summaries and derived content.
+- Keep privileged secrets and provider credentials off the APK.
+- Use secure server-side functions for privileged operations.
+- Apply per-user quotas, rate limits, and budget caps.
+- Use app attestation where appropriate.
+- Encrypt sensitive local data where appropriate.
+- Minimize and redact personal information from shared exports.
+- Keep appropriate append-only security and export audit records.
+- Test Firestore rules and backend authorization.
+- Ensure one user's documents, reports, screenshots, or notifications cannot leak to another user.
+- Ensure deletion and access revocation propagate through derived indexes and caches.
+
+======================================================================
+16. ANDROID UX, ACCESSIBILITY, AND PERFORMANCE
+======================================================================
+
+Preserve the established premium dark visual identity and existing navigation where practical.
+
+Improve:
+- Clear workflow organization: Capture and Library; Analyze and Review; Journal and Replay; Learn and Quant.
+- Consistent typography and spacing.
+- High contrast and readable chart annotations.
+- Accessibility and TalkBack support.
+- Responsive layouts for different screen sizes.
+- Upload progress and retry states.
+- Clear empty, loading, error, stale-data, and offline states.
+- Cancellable background work.
+- WorkManager for suitable OCR and indexing jobs.
+- Upload compression and sensible image downsampling.
+- EXIF/privacy handling.
+- Room caching for appropriate offline content.
+- Reliable synchronization after connectivity returns.
+- Battery- and network-aware background work.
+- No blocking of the main UI thread.
+
+======================================================================
+17. REPORTS, EXPORTS, AND REPRODUCIBILITY
+======================================================================
+
+Every important research report should be reproducible to the extent permitted by its sources.
+
+Include, where available:
+- Report ID and version.
+- Creation timestamp and timezone.
+- Instrument and timeframe.
+- Source list and source tier.
+- Evidence timestamps.
+- Screenshot and document references.
+- Relevant page or crop citations.
+- Model and rubric version.
+- Data-quality and verification status.
+- Missing-data disclosures.
+- Calculation methodology.
+- Bullish and bearish scenarios.
+- Limitations and uncertainty.
+- Revision history.
+
+Add an exportable research bundle or manifest containing the report, infographic, source references, evidence metadata, source-image hashes where suitable, analysis version, and verification status.
+
+Redact sensitive personal information from exports. Never claim an export is reproducible if required source data is unavailable.
+
+======================================================================
+18. AI SYSTEM HEALTH AND INTELLIGENCE BENCHMARK
+======================================================================
+
+Create internal monitoring and, where appropriate, a safe user-facing system status view.
+
+Measure:
+- OCR and extraction accuracy.
+- Chart-label and timeframe detection quality.
+- Citation validity.
+- Calculation correctness.
+- Retrieval relevance.
+- Permission enforcement tests.
+- Report consistency.
+- Data freshness.
+- Verification downgrade and abstention rates.
+- Latency.
+- Token and provider costs.
+- Failure and retry rates.
+- Notification delivery outcomes.
+
+Use versioned test sets and regression tests. Do not display a single unsupported overall “AI accuracy” score. Explain what each metric measures and its test limitations.
+
+======================================================================
+19. TESTING AND REGRESSION HARNESS
+======================================================================
+
+Create automated and manual test coverage for:
+
+SETUP GENERATOR:
+- All seven required timeframes supplied.
+- One timeframe missing.
+- Duplicate screenshot.
+- Wrong timeframe.
+- Wrong or mismatched instrument.
+- Blurry or unreadable screenshot.
+- Upload interruption and retry.
+- Valid full upload.
+- Analysis blocked when requirements are not met.
+
+SETUP REVIEW:
+- Original setup only, no screenshots.
+- Original setup plus one screenshot.
+- Original setup plus several screenshots.
+- Original setup plus all seven screenshots.
+- Screenshots only, no original setup.
+- Unreadable or unsupported original file.
+- Conflicting evidence.
+- Later market change versus original analytical error.
+- Revised report and immutable original history.
+
+KNOWLEDGE LIBRARY:
+- Each supported file format.
+- OCR and extraction failures.
+- Page citation correctness.
+- Permission allow/deny by feature.
+- ACL enforcement before retrieval.
+- Permission revocation and cache invalidation.
+- Re-index after replacement.
+- Cross-user isolation.
+
+DATA AND RESEARCH:
+- Stale and missing feeds.
+- Duplicate data.
+- Timestamp and timezone edge cases.
+- Conflicting sources.
+- Invalid calculations.
+- Unknown values.
+- Unsupported claims.
+- Market holidays and daylight-saving transitions where relevant.
+- Historical replay leakage attempts.
+- Out-of-sample and cost assumptions.
+
+NOTIFICATIONS:
+- Correct category routing.
+- User preferences and quiet hours.
+- Duplicate suppression.
+- Expiry and retry.
+- Permission denial.
+- Push and in-app behaviour.
+- No sensitive content leakage.
+
+SECURITY:
+- Unauthorized read/write/export.
+- Cross-user data access.
+- Revoked document access.
+- Secret scanning.
+- Rate-limit and quota enforcement.
+
+Run builds and tests after each phase. Report actual results, including failures. Never invent a successful build or test count.
+
+======================================================================
+20. IMPLEMENTATION PRIORITIES AND PHASES
+======================================================================
+
+PHASE 0 — PROJECT AUDIT AND SAFE PLAN
+- Inspect the whole existing project.
+- Map current architecture and feature status.
+- Identify risks, dependencies, missing services, and migrations.
+- Provide a clear plan and preserve existing working behaviour.
+
+PHASE 1 — FOUNDATIONAL RELIABILITY
+- Canonical evidence and research schema.
+- Provenance and claim ledger.
+- Deterministic math and pre-render gate.
+- Data integrity monitor.
+- Chart-to-quote discrepancy auditor.
+- Instrument/venue metadata.
+- Data entitlement and capability disclosures.
+- Secure ACL-enforced retrieval.
+- Server-side quota, cost, and abuse governance.
+- Evaluation and regression harness.
+
+PHASE 2 — SETUP WORKFLOWS
+- Implement and validate strict seven-timeframe Setup Generator.
+- Implement flexible Setup Review with all three modes, including original setup only and no screenshots.
+- Add immutable research versions and evidence-aware corrections.
+- Integrate multi-timeframe conflict detection.
+- Integrate report and infographic output.
+
+PHASE 3 — RESEARCH HISTORY AND KNOWLEDGE
+- Research Journal and Memory.
+- Historical Replay with leakage guardrails.
+- AI Research Experiment Manager.
+- Strategy Specification Cards.
+- Knowledge Library ACL and re-indexing.
+- Knowledge Gap Detector.
+- Knowledge Examination Engine.
+- Cross-document contradiction and citation graph.
+
+PHASE 4 — GLOBAL INTELLIGENCE
+- Economic Surprise Engine.
+- Central Bank Intelligence Observatory.
+- Market Expectations Intelligence.
+- Fundamental Valuation Research.
+- Global Market Correlation Observatory.
+- Market Anomaly Detection.
+- Global Financial Event Timeline.
+- Market Microstructure Research.
+- Global Financial Intelligence Graph.
+
+PHASE 5 — NOTIFICATIONS AND OPERATIONS
+- Notification Centre.
+- FCM integration where configured.
+- User controls and delivery monitoring.
+- System health and intelligence benchmark.
+- Exportable research bundles.
+
+PHASE 6 — ADVANCED VALIDATION AND RELEASE
+- Complete regression testing.
+- Security and permission tests.
+- Accessibility and performance review.
+- Data-provider and licensing review.
+- Documentation and release readiness report.
+
+Reorder phases only if the existing architecture makes another safe sequence necessary. Explain the reason before changing the order.
+
+======================================================================
+21. IMPORTANT FINANCIAL SAFETY AND HONESTY RULES
+======================================================================
+
+This application is an educational, analytical, and research platform.
+
+- Do not promise profits or guaranteed accuracy.
+- Do not invent signals, prices, news, economic data, or source citations.
+- Do not provide unsupported win probabilities.
+- Do not imply correlation proves causation.
+- Do not conceal missing or conflicting evidence.
+- Do not present delayed or user-uploaded information as verified real-time exchange data.
+- Distinguish educational scenarios from executable financial instructions.
+- Explain that historical performance does not guarantee future outcomes.
+- Avoid personalized real-money trading directions, leverage instructions, and order-placement guidance.
+- Include balanced bullish and bearish scenarios when relevant.
+- Clearly identify what is known, calculated, inferred, disputed, and unknown.
+
+======================================================================
+22. REQUIRED RESPONSE AND DELIVERY FORMAT
+======================================================================
+
+Before editing:
+1. Summarize the existing project structure and verified baseline.
+2. List each requested improvement as already present, partially present, missing, broken, or requiring external configuration.
+3. Identify architectural overlaps and explain how they will be consolidated.
+4. Identify risks to existing functionality and user data.
+5. Present the phased implementation plan.
+
+During implementation:
+- Make changes in small, coherent phases.
+- Keep existing features working.
+- Use migrations for database/schema changes.
+- Add tests alongside new behaviour.
+- Do not replace real integrations with mock responses.
+- Clearly mark unavailable external dependencies.
+- Do not claim completion until implementation and tests support the claim.
+
+At the end of each phase, report:
+- Files and modules changed.
+- Features implemented.
+- Features partially implemented.
+- External configuration still required.
+- Tests actually run and their real results.
+- Known issues and next safe step.
+
+FINAL DELIVERABLES:
+- Updated Android project source.
+- Required backend or Firebase changes, with deployment instructions.
+- Updated database/schema migrations.
+- Updated security rules and tests.
+- Updated README and configuration guide.
+- Feature implementation checklist.
+- Verification and regression test report.
+- Clear list of external provider licences, credentials, and console settings still required.
+
+Do not stop after generating a plan if the environment allows implementation. However, do not attempt an unsafe all-at-once rewrite. Audit first, then implement the highest-priority safe phase and continue in controlled stages.
+
+======================================================================
+23. FINAL INSTRUCTION
+======================================================================
+
+The most important requirement is to improve the EXISTING ABOY JUNIOR TRADER AI project without losing its working features.
+
+Treat the seven-timeframe rule for Setup Generator and the no-screenshot-capable rule for Setup Review as exact product requirements:
+
+- SETUP GENERATOR: all seven screenshots are mandatory.
+- SETUP REVIEW: screenshots are optional; original setup alone is enough to perform a limited review.
+
+Treat the shared Knowledge Library document permissions as a confirmed requirement.
+
+Treat the Notification and Alert Centre and the additional intelligence and knowledge capabilities in this prompt as accepted product requirements.
+
+Prioritize reliability, evidence, security, clarity, reproducibility, and a coherent architecture over the number of AI personas or feature labels.
+
+Start by auditing the current project. Do not assume. Do not fabricate. Preserve what works.
